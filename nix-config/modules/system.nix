@@ -9,8 +9,7 @@ let
     ps.isort             # formatter
   ]);
 in
-{
-    # --- USER SETTINGS --- #
+{ # --- USER SETTINGS --- #
     users.users.krieg = {
         isNormalUser = true;
         home = "/home/krieg";
@@ -85,7 +84,7 @@ in
         (waybar.overrideAttrs (oldAttrs: {
             mesonFlags = oldAttrs.mesonFlags ++ [ "-Dexperimental=true" ];
         }))
-        dunst           # notification daemon
+        swaynotificationcenter           # notification daemon
         libnotify       # send notifications
         ghostty         # main terminal
 
