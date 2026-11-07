@@ -29,6 +29,10 @@ to pull.
 
 ## ✅ Recently completed
 
+- **swaync replaces dunst**: `swaynotificationcenter` is now the
+  notification daemon in `system.nix` (dunst swapped out; `update-dry`
+  passes). Not booted or tested yet — see the swaync section below.
+- **EasyEffects**: volume curve for the Razer Barracuda X.
 - **Python / Jupyter stack for class (jupynium)**: `jupynium.nvim` working
   end to end on the desktop — notebook sync, cell execution (`<space>x`)
   and Jupyter-kernel completion in nvim-cmp (verified with
@@ -267,8 +271,6 @@ to pull.
 
 ## 📦 Package swaps
 
-- [ ] swaync instead of dunst
-- [ ] EasyEffects for the Razer Barracuda X volume curve
 - [ ] Helium browser
 - [ ] r8126 NIC driver via a proper builder pattern (or try
       `linuxPackages_zen`)
@@ -330,6 +332,35 @@ to pull.
 - [ ] Verify `future.txt` is properly gitignored
 - [ ] Starship port of the cool-cats theme (chosen over maintaining a
       zsh-only prompt — enables cross-shell portability)
+
+---
+
+## 🔔 swaync / waybar rework
+
+- [ ] swaync: check where it gets launched (`start.sh` / hyprland
+      `exec-once`), reboot, test with `notify-send`
+- [ ] swaync config: base copied from zDyant/HyprNova (MIT) into
+      `~/.config/swaync` (`config.json`, `style.css`, `icons/`,
+      `themes/`). Not in the repo until it's solid. When uploading: put
+      the upstream `LICENSE` next to the files and add an entry to
+      `CREDITS.md`
+- [ ] Planned layout: power/launcher row on top with a clear separation,
+      network / Bluetooth / audio buttons there; mpris prev/next arrows
+      outside the box; stacked notifications; a download/update progress
+      notification; keyboard layout shown somewhere in the panel
+- [ ] Inspiration: im-sheen/onyx-dot and the swaync discussion #183
+      comments — check each license before borrowing anything
+- [ ] `buttons-grid`: the two `amixer` buttons use ALSA, probably not
+      the PipeWire sink/mic (test, or switch to a PipeWire tool); check
+      that `nm-connection-editor`, `blueman-manager` and `nwg-look` are
+      installed
+- [ ] Remove the placeholder `scripts` and `notification-visibility`
+      examples from `config.json`; read `man 5 swaync` and the GTK CSS
+      reference before restyling
+- [ ] Waybar rework to match: transparent + blurred background like the
+      terminal, rounder corners, hamburger icon that opens the swaync
+      panel (`swaync-client -t -sw`), the network module (two-monitors
+      icon) moves into the swaync panel, other changes TBD
 
 ---
 
