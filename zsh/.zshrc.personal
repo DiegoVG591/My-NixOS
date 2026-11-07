@@ -117,6 +117,7 @@ plugins=(git)
 # Example aliases
   alias update-mySystem='sudo nixos-rebuild boot --flake ~/mysystem'
   # open superfile
+  alias update-dry='sudo nixos-rebuild dry-build --flake .'
   alias spf='superfile'
   # RM screen shots
   alias rmhs='~/mysystem/scripts/rmhs.sh'
