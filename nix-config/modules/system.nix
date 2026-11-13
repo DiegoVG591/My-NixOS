@@ -121,6 +121,7 @@ in
         android-tools    # ADB for Android devices
         geckodriver      # Lets programs (Selenium) control Firefox
         pyDevTools       # Python tools
+        stylelint        # CSS linter
 
         # --- HARDWARE CONTROL --- #
         bluez  # bluetooth CLI tools (bluetoothctl)
