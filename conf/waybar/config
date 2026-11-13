@@ -9,14 +9,55 @@
         "clock"
     ],
     "modules-right": [
-        "pulseaudio",
-        "battery",
-        "network",
-        "cpu",
-        "memory",
+        "group/system-status",
         "tray",
-        "custom/lock"
+        "group/group-menu"
     ],
+    "group/system-status": {
+        "orientation": "horizontal",
+        "modules": [
+            "pulseaudio",
+            "network",
+            "cpu",
+            "memory",
+            "battery"
+        ]
+    },
+    "group/group-menu": {
+        "orientation": "inherit",
+        "drawer": {
+            "click-to-reveal": true,
+            "transition-duration": 500,
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/menu", // First element is the "group leader" and won't ever be hidden
+            "custom/lock",
+            "custom/notification",
+            "custom/power",
+            "custom/quit",
+            "custom/reboot"
+        ]
+    },
+    "custom/menu": {
+        "format": "",
+        "tooltip": false
+    },
+    "custom/quit": {
+        "format": "󰗼",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch exit"
+    },
+    "custom/reboot": {
+        "format": "󰜉",
+        "tooltip": false,
+        "on-click": "reboot"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "shutdown now"
+    },
     "hyprland/workspaces": {
         "format": "{name}: {icon}",
         "format-icons": {
@@ -26,7 +67,10 @@
     },
     "tray": {
         "icon-size": 21,
-        "spacing": 10
+        "spacing": 10,
+        "icons": {
+            "nm-applet": "/home/krieg/mysystem/conf/waybar/icons/network-solid.svg"
+        }
     },
     "clock": {
         "timezone": "Europe/Madrid",
@@ -60,9 +104,14 @@
     },
     "pulseaudio": {
         "format": "{icon} {volume}%",
+        "states": {
+            "safe": 15,
+            "caution": 25,
+            "danger": 100
+        },
         "format-muted": "",
         "format-icons": {
-            "default": [
+            "default": [ // TODO: Add states
                 "",
                 "",
                 " "
@@ -81,11 +130,31 @@
         "on-click": "sh -c '(sleep 0.5s; hyprlock)' & disown",
         "format": ""
     },
-    "custom/stream_status": {
+    /* "custom/stream_status": {
         "format": "{text}",
         "exec": "~/.local/scripts/stream_status",
         "interval": 5,
         "return-type": "json",
         "tooltip": true
+    }  TODO: Decide later on if I want to keep this or not, right now it is unused*/
+    "custom/notification": {
+        "tooltip": true,
+        "format": "<span size='16pt'>{icon}</span>",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂜",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰪓",
+            "inhibited-notification": "󰂛",
+            "inhibited-none": "󰪑",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰪑"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
     }
 }

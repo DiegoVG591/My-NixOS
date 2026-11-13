@@ -20,50 +20,64 @@
 }
 
 #workspaces {
-    border-radius: 5px;
+    border-radius: 10px;
     margin: 5px;
-    background: #101010;
+    background-color: rgba(30, 27, 24, 0.7);
     margin-left: 1rem;
+    padding: 0rem 0.4rem;
 }
 
 #workspaces button {
-    color: #babbf1;
+    color: #ded1ff;
     border-radius: 5px;
-    padding: 0.4rem;
+    margin-right: 0.4rem;
+    padding: 0.0rem 0rem;
+
+    border-style: solid;
+    border-width: 0.4rem 0.0rem;
+    /* 1rem just to clearly see stuff happenign for now */
+    border-color: transparent;
+    background-clip: padding-box;
+    transition: background-color 200ms, color 200ms, border-radius 200ms, border-width 200ms, padding 200ms;
 }
 
 #workspaces button.active {
-    color: #99d1db;
+    color: #ffc4ea;
     border-radius: 5px;
 }
 
 #workspaces button:hover {
-    color: #85c1dc;
-    border-radius: 5px;
+    box-shadow: none;
+    text-shadow: none;
+
+    color: #593a9f;
+    border-radius: 10px;
+    border-width: 0.45rem 0rem;
+    padding: 0.2rem 0rem;
+    padding-right: 0.5rem;
+    background-image: none;
+    background-color: rgba(30, 27, 24, 0.7);
 }
 
-#custom-music,
-#tray,
+/*
 #backlight,
-#clock,
-#battery,
-#pulseaudio,
-#network,
-#cpu,
-#memory,
-#custom-lock,
-#custom-power {
-    background-color: #101010;
+#custom-stream_status {
+    background-color: #1e1b18;
     padding: 0.5rem 1rem;
     margin: 5px 0;
-    border-radius: 0px 5px 5px 0px;
+    border-radius: 0px 10px 10px 0px;
+} */
+#system-status {
+    border-radius: 10px;
+    margin: 5px;
+    background-color: rgba(30, 27, 24, 0.7);
 }
 
-#custom-stream_status {
-    background-color: #101010;
-    padding: 0.5rem 1rem;
-    margin: 5px 0;
-    border-radius: 0px 5px 5px 0px;
+#group-menu {
+    border-radius: 10px;
+    background-color: rgba(30, 27, 24, 0.7);
+    margin: 5px 1rem;
+    padding: 0rem 0.55rem;
 }
 
 #custom-stream_status.up {
@@ -78,14 +92,46 @@
     color: #ea999c;
 }
 
+#pulseaudio {
+    color: #ffc4ea;
+    margin: 5px;
+    /* TODO: make transition from 1 state to the next */
+}
+
+#pulseaudio.safe {
+    /* TODO: Chose a color palet and make the diferent states use it in a way that makes sence */
+    color: #ffc4ea;
+}
+
+#pulseaudio.caution {
+    color: #e36588;
+}
+
+#pulseaudio.danger {
+    color: #9f1f15;
+}
+
+#network {
+    color: #ded1ff;
+    margin: 5px;
+}
+
+#cpu {
+    color: #ded1ff;
+    margin: 5px;
+}
+
 #memory {
-    border-radius: 0px 5px 5px 0px;
+    color: #ded1ff;
+    margin: 5px;
 }
 
 #clock {
-    color: #8caaee;
-    border-radius: 5px;
-    margin-right: 1rem;
+    color: #ffc4ea;
+    background-color: rgba(30, 27, 24, 0.7);
+    border-radius: 10px;
+    margin: 5px;
+    padding: 0rem 0.55rem;
 }
 
 #battery {
@@ -106,33 +152,49 @@
 
 #backlight,
 #battery {
-    border-radius: 0;
+    margin: 5px;
 }
 
-#pulseaudio {
-    color: #ffc4ea;
-    border-radius: 5px 0px 0px 5%;
-    margin-left: 1rem;
-}
 
 #custom-music {
     color: #ca9ee6;
     border-radius: 5px;
 }
 
+#custom-menu {
+    color: #ded1ff;
+    margin: 5px;
+}
+
 #custom-lock {
-    border-radius: 5px 0px 0px 5px;
-    color: #babbf1;
+    color: #ded1ff;
+    margin: 5px;
+}
+
+#custom-notification {
+    color: #ded1ff;
+    margin: 5px;
 }
 
 #custom-power {
-    margin-right: 1rem;
-    border-radius: 0px 5px 5px 0px;
-    color: #e78284;
+    margin: 5px;
+    /* color: #ffc4ea; */
+    color: #c3ffd9;
+}
+
+#custom-quit {
+    color: #ded1ff;
+    margin: 5px;
+}
+
+#custom-reboot {
+    color: #ded1ff;
+    margin: 5px;
 }
 
 #tray {
-    margin-right: 1rem;
-    margin-left: 1rem;
-    border-radius: 5px;
+    background-color: rgba(30, 27, 24, 0.7);
+    margin: 5px;
+    padding: 0rem 0.55rem;
+    border-radius: 10px;
 }
