@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 let
     # --- LOCAL VARIABLES --- #
-    defaultOutDevice = "alsa_output.usb-Razer_Razer_Barracuda_X-00.analog-stereo";
+    defaultOutDevice = "~alsa_output.usb-Razer_Inc_BlackShark_V3.*";
     ignoredOutDevice = "~alsa_output.usb-Generic_Blue_Microphones.*";
 
     # --- DEFAULT OUTPUT DEVICE: HEADESET --- #

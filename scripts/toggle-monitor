@@ -2,7 +2,7 @@
 
 # Toggle monitoring: routes VirtualMicSink directly to your headphones
 # so YOU can hear what Discord/OBS is receiving
-SINK="alsa_output.usb-Razer_Razer_Barracuda_X-00.analog-stereo"
+SINK="$(pactl get-default-sink)"
 VMIC="VirtualMicSink"
 
 if pw-link -l | grep -A2 "^$VMIC:monitor_FL" | grep -q "$SINK:playback_FL"; then

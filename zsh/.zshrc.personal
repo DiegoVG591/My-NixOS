@@ -126,7 +126,7 @@ plugins=(git)
   # DNX Convertor
   alias dnx-convert='~/mysystem/scripts/DNX_Convert.sh'
   # Virtual mic
-  export MAIN_SINK="alsa_output.usb-Razer_Razer_Barracuda_X-00.analog-stereo"
+  # export MAIN_SINK="@DEFAULT_SINK@"   Note:  nothing reads it, and the placeholder doesn’t work in scripts
 
   # OLD: alias man-virtualMic="cat ~/mysystem/docs/virtual_mic_setup.txt"
   alias man-virtualMic="cat ~/mysystem/scripts/manuals/virtual_mic_setup.txt"

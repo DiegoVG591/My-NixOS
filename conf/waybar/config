@@ -20,7 +20,7 @@
             "network",
             "cpu",
             "memory",
-            "battery"
+            "battery" // TODO: Make battery settings using these symbols 󰂄 or 󰁽 for each state, charging included
         ]
     },
     "group/group-menu": {
@@ -122,8 +122,8 @@
             "Blue Microphones Analog Stereo",
             "Built-in Audio Analog Stereo"
         ],
-        "on-scroll-up": "pactl set-sink-volume alsa_output.usb-Razer_Razer_Barracuda_X-00.analog-stereo +1%",
-        "on-scroll-down": "pactl set-sink-volume alsa_output.usb-Razer_Razer_Barracuda_X-00.analog-stereo -1%"
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +1%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -1%"
     },
     "custom/lock": {
         "tooltip": false,
